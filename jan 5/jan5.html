@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan 5</title>
+    <style>
+        /*Task-6*/
+        .no-select {
+            user-select: none;
+            cursor: pointer;
+        }
+        /*Task-11*/
+         #colorBox {
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s; 
+        }
+        /*Task-17*/
+         #myBox {
+            width: 200px;
+            height: 100px;
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        /*Task-21*/
+          #myList {
+            font-family: sans-serif;
+            transition: color 0.3s ease; 
+        }
+        /*Task-25*/
+         #actionBox {
+            width: 300px;
+            height: 150px;
+            background-color: #f0f0f0;
+            border: 2px dashed #888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+            cursor: pointer;
+            user-select: none; 
+        }
+        /*Task-32*/
+          #myBo {
+            width: 200px;
+            height: 100px;
+            background-color: lightgray;
+            border: 2px solid #333;
+            transition: all 0.4s ease; 
+            padding: 20px;
+            text-align: center;
+        }
+        .transformed {
+            background-color: #6200ee;
+            color: white;
+            border-radius: 50px;
+            width: 300px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transform: scale(1.1);
+        }
+        /*Task-33*/
+        .spacer { height: 150vh; background: linear-gradient(to bottom, #f0f0f0, #ccc); }
+                #footer-message {
+            padding: 20px;
+            background-color: #2ecc71;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            opacity: 0; 
+            transition: opacity 0.5s ease;
+        }
+        #bottom-marker { height: 10px; }
+        /*Task-34*/
+        #displayArea { 
+            margin-top: 20px; 
+            padding: 15px; 
+            border: 1px solid #ddd; 
+            background-color: #f9f9f9;
+            display: none; 
+        }
+        /*Task-36*/
+        .container { max-width: 400px; }
+        textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+        .counter-text { text-align: right; font-size: 0.9em; color: #666; margin-top: 5px; }
+        .warning { color: #d93025; font-weight: bold; }
+        /*Task-37*/
+        ul { margin-top: 20px; }
+        li { 
+            padding: 8px; 
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 0.3s ease; 
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /*Task-38*/
+         #status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            font-family: system-ui, sans-serif;
+            font-weight: bold;
+            display: none; 
+            z-index: 1000;
+        }
+        .offline {
+            background-color: #d93025;
+            color: white;
+            display: block !important;
+        }
+         .online {
+            background-color: #188038;
+            color: white;
+            display: block !important;
+        }
+       /*Task-40*/
+ .grid-container {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 80px 1fr 60px;
+    height: 90vh;
+}
+.header {
+    grid-column: 1 / -1; 
+    background: #34495e;
+    color: white;
+}
+.sidebar {
+    background: #ecf0f1;
+}
+
+.main {
+    background: #bdc3c7;
+}
+
+.footer {
+    grid-column: 1 / -1;
+    background: #2c3e50;
+    color: white;
+}
+.grid-container > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 8px;
+}
+@media (max-width: 600px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 80px 100px 1fr 60px;
+    }
+    .header, .sidebar, .main, .footer {
+        grid-column: 1;
+    }
+}
+/*Task-41*/
+  #target-div {
+            width: 200px;
+            height: 100px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f4f4f4;
+            border: 2px solid #333;
+            transition: border 0.3s ease; 
+        }
+ button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        /*Task-42*/
+         input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #status-msg {
+            display: none; 
+            padding: 10px;
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #bbdefb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        /*Task-45*/
+        #action-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #2563eb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        #action-btn:disabled {
+            background-color: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+            transform: scale(0.98);
+        }
+        /*Task-46*/
+        .container { max-width: 400px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .counter-box { margin-top: 15px; font-weight: bold; color: #333; font-size: 1.1rem; }
+    /*Task-47*/
+    img { width: 150px; margin: 10px; border-radius: 8px; }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #e11d48;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        button:hover { background-color: #be123c; }
+        /*Task-48*/
+        #message-box {
+            display: none; 
+            padding: 15px 30px;
+            background-color: #2ecc71;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    /*Task-49*/
+    
+        .content-container {
+            display: flex;
+            flex-wrap: wrap; /* Allows cards to wrap on small screens */
+            gap: 20px;      /* Modern way to handle spacing in 2026 */
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Flex Item (Card) */
+        .card {
+            flex: 1 1 300px; /* grow, shrink, basis (minimum 300px) */
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .card button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h4>Task-1</h4>
+     <h1 id="myHeading">Original Heading</h1>    
+    <button onclick="changeText()">Change Text</button>
+    <script>
+        function changeText() {
+           document.getElementById("myHeading").innerHTML = "Text Changed Successfully!";
+        }
+    </script><hr>
+    <h3>Task-2</h3>
+    <label for="myInput">Enter Text:</label>
+    <input type="text" id="myInput" placeholder="Click here...">
+    <p id="message" style="color: blue;"></p>
+
+    <script>
+        const inputField = document.getElementById("myInput");
+        const messageDisplay = document.getElementById("message");
+        inputField.addEventListener("focus", () => {
+            messageDisplay.textContent = "The input field is now active!";
+        });
+        inputField.addEventListener("blur", () => {
+            messageDisplay.textContent = "";
+        });
+    </script><hr>
+    <h3>Task-3</h3>
+    <p id="targetPara">This paragraph's background will change when you click the button.</p>
+        <button onclick="updateBgColor()">Change Background Color</button>
+
+    <script>
+        function updateBgColor() {
+            const para = document.getElementById("targetPara");
+            para.style.backgroundColor = "yellow";
+        }
+    </script><hr>
+    <h3>Task- 4</h3>
+     <h2>Current Month: <span id="monthDisplay"></span></h2>
+    <script>
+        const now = new Date();
+        const monthName = now.toLocaleString('default', { month: 'long' });
+        document.getElementById("monthDisplay").textContent = monthName;
+    </script><hr>
+    <h3>Task-5</h3>
+    <button onclick="changeFontSize(2)">Increase Size (+)</button>
+    <button onclick="changeFontSize(-2)">Decrease Size (-)</button>
+
+    <p id="resizableText" style="font-size: 16px;">This is the text you can resize.</p>
+
+    <script>
+        function changeFontSize(amount) {
+            const textElement = document.getElementById("resizableText");
+            const style = window.getComputedStyle(textElement, null).getPropertyValue('font-size');
+            let currentSize = parseFloat(style);
+            textElement.style.fontSize = (currentSize + amount) + "px";
+        }
+    </script><hr>
+    <h3>Task-6</h3>
+    <p id="targetPara" class="no-select">Double-click this text to make it disappear.</p>
+    <script>
+        const para = document.getElementById("targetPara");
+        para.addEventListener("dblclick", () => {
+        para.style.display = "none";
+        });
+    </script><hr>
+    <h3>Task-7</h3>
+     <input type="text" id="myInput" placeholder="Type something here...">
+    
+    <button id="disableBtn">Disable Input</button>
+
+    <script>
+        const inputField = document.getElementById("myInput");
+        const btn = document.getElementById("disableBtn");
+
+        btn.addEventListener("click", () => {
+             inputField.disabled = true;
+            btn.textContent = "Field Disabled";
+        });
+    </script><hr>
+    <h3>Task-8</h3>
+     <h2>Buttons Found: <span id="buttonCount">0</span></h2>
+    <button>Button 1</button>
+    <button>Button 2</button>
+    <button>Button 3</button>
+    <script>
+              const buttons = document.querySelectorAll("button");
+        const totalButtons = buttons.length;
+        document.getElementById("buttonCount").textContent = totalButtons;
+    </script><hr>
+    <h3>Task-9</h3>
+ <p id="myText">This text will turn italic when you click the button.</p>
+    <button onclick="makeItalic()">Make Italic</button>
+        <script>
+        function makeItalic() {
+            const element = document.getElementById("myText");
+            element.style.fontStyle = "italic";
+        }
+        if (element.style.fontStyle === "italic") {
+    element.style.fontStyle = "normal";
+} else {
+    element.style.fontStyle = "italic";
+}
+    </script><hr>
+<h3>Task-10</h3>
+ <form id="contactForm">
+        <input type="text" placeholder="Full Name" required><br><br>
+        <input type="email" placeholder="Email Address" required><br><br>
+        <textarea placeholder="Your Message"></textarea><br><br>     
+        <button type="submit">Submit and Clear</button>
+ </form>
+    <p id="status" style="color: green;"></p>
+<script>
+        const form = document.getElementById('contactForm');
+        const statusMsg = document.getElementById('status');
+form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            form.reset();
+            statusMsg.textContent = "Form submitted and cleared!";
+        });
+    </script><hr>
+    <h3>Task-11</h3>
+ <div id="colorBox">Hover Over Me</div>
+
+    <script>
+        const box = document.getElementById("colorBox");
+        box.addEventListener("mouseover", () => {
+            box.style.backgroundColor = "orange";
+        });
+        box.addEventListener("mouseout", () => {
+            box.style.backgroundColor = "blue";
+        });
+    </script><hr>
+    <h3>Task-12</h3>
+    <label for="myRange">Select a Value:</label>
+        <input type="range" id="myRange" min="0" max="100" value="50">
+    <p>Current Value: <output id="rangeValue">50</output></p>
+    <script>
+        const slider = document.getElementById("myRange");
+        const output = document.getElementById("rangeValue");
+        slider.addEventListener("input", (event) => {
+            output.textContent = event.target.value;
+        });
+    </script><hr>
+    <h3>Task-13</h3>
+       <p id="targetPara">This paragraph's thickness will change.</p>
+    <button onclick="toggleWeight()">Toggle Boldness</button>
+    <script>
+        function toggleWeight() {
+            const para = document.getElementById("targetPara");
+            if (para.style.fontWeight === "bold" || para.style.fontWeight === "700") {
+                para.style.fontWeight = "normal"; // Or "400"
+            } else {
+                para.style.fontWeight = "bold"; Or "700" 
+            }
+        }
+    </script><hr>
+    <h3>Task-14</h3>
+  <button id="showMsgBtn">Click Me!</button>
+    <p id="messageDisplay"></p>
+
+    <script>
+        const butn = document.getElementById("showMsgBtn");
+        const display = document.getElementById("messageDisplay");
+butn.addEventListener("click", () => {         
+            display.textContent = "Hello! You clicked the button.";
+            display.style.color = "green";
+            display.style.fontWeight = "bold";
+        });
+    </script><hr>
+    <h3>Task-15</h3>
+     <label for="nameInput">Enter your name:</label>
+    <input type="text" id="nameInput" placeholder="Type here...">
+    <p>Click outside the box to convert text to uppercase.</p>
+
+    <script>
+        const inputField = document.getElementById("nameInput");
+        inputField.addEventListener("blur", () => {
+            inputField.value = inputField.value.toUpperCase();
+        });
+    </script><hr>
+    <h3>Task-16</h3>
+     <label>
+        <input type="checkbox" id="statusCheckbox" checked> Accept Terms and Conditions
+    </label>
+    <p id="alertMessage" style="color: red;"></p>
+
+    <script>
+        const checkbox = document.getElementById("statusCheckbox");
+        const feedback = document.getElementById("alertMessage");
+        checkbox.addEventListener("change", () => {
+            if (!checkbox.checked) {
+                feedback.textContent = "Warning: You must check the box to proceed.";
+            } else {
+                feedback.textContent = "";
+            }
+        });
+    </script><hr>
+    <h3>Task-17</h3>
+       <div id="myBox">This is the target box.</div>    
+    <button onclick="hideElement()">Hide Box</button>
+    <script>
+        function hideElement() {
+                    const box = document.getElementById("myBox");
+            box.style.display = "none";
+        }
+    </script><hr>
+    <h3>Task-18</h3>
+     <h2>Current Time: <span id="timeDisplay"></span></h2>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const formattedTime = new Intl.DateTimeFormat('default', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false 
+            }).format(now);
+            document.getElementById("timeDisplay").textContent = formattedTime;
+        }
+        updateTime();
+    </script><hr>
+    <h3>Task-19</h3>
+<p id="targetPara">This text will be crossed out when you click the button.</p>
+    <button onclick="addLineThrough()">Add Strikethrough</button>
+    <script>
+        function addLineThrough() {
+            const para = document.getElementById("targetPara");
+            para.style.textDecoration = "line-through";
+        }
+    </script><hr>
+    <h3>Task-20</h3>
+    <button onclick="toggleImage()">Show/Hide Image</button>
+    <br><br>
+    <img id="myImage" src="bird6.jpg" alt="Sample Image" style="display: block;">
+    <script>
+        function toggleImage() {
+            const img = document.getElementById("myImage");
+            if (img.style.display === "none") {
+                img.style.display = "block";
+            } else {
+                img.style.display = "none";
+            }
+        }
+    </script><hr>
+    <h3>Task-21</h3>
+<ul id="myList">
+        <li>Coffee</li>
+        <li>Tea</li>
+        <li>Milk</li>
+    </ul>
+    <button onclick="changeListColor()">Change Text Color</button>
+    <script>
+        function changeListColor() {
+            const list = document.getElementById("myList");
+            list.style.color = "crimson";
+        }
+    </script><hr>
+    <h3>Task-22</h3>
+    <label for="userMessage">Enter your message:</label><br>
+    <textarea id="userMessage" rows="5" cols="40" placeholder="Start typing..."></textarea>
+    <p>Character Count: <span id="charCount">0</span></p>
+    <script>
+        const textArea = document.getElementById('userMessage');
+        const countDisplay = document.getElementById('charCount');
+        textArea.addEventListener('input', () => {
+            const currentLength = textArea.value.length;
+            countDisplay.textContent = currentLength;
+        });
+    </script><hr>
+    <h3>Task-23</h3>
+    <button onclick="setLightBackground()">Set Light Background</button>
+    <script>
+        function setLightBackground() {
+        document.body.style.backgroundColor = "AntiqueWhite";
+        }
+    </script><hr>
+    <h3>Task-24</h3>
+    <label for="username">Username:</label>
+    <input type="text" id="username" placeholder="Enter your name">
+       <p id="warning" style="color: red; font-size: 0.9em;"></p>
+    <script>
+        const inputField = document.getElementById("username");
+        const warningText = document.getElementById("warning");
+        inputField.addEventListener("blur", () => {
+            if (inputField.value.trim() === "") {
+                warningText.textContent = "Warning: This field cannot be empty!";
+                inputField.style.borderColor = "red";
+            } else {
+                warningText.textContent = "";
+                inputField.style.borderColor = "";
+                  }
+        });
+    </script><hr>
+    <h3>Task-25</h3>
+ <div id="actionBox">Click and hold, then release!</div>    
+    <p id="statusMsg" style="font-weight: bold; color: #2c3e50;"></p>
+    <script>
+        const box = document.getElementById("actionBox");
+        const status = document.getElementById("statusMsg");
+        box.addEventListener("mouseup", () => {
+            status.textContent = "Message: Mouse button released at " + new Date().toLocaleTimeString();
+        });
+        box.addEventListener("mousedown", () => {
+            status.textContent = "Holding button...";
+        });
+    </script><hr>
+    <h3>Task-26</h3>
+    <label for="upperInput">Enter Uppercase Letters Only:</label><br>
+    <input type="text" id="upperInput" pattern="[A-Z]+" title="Only uppercase letters allowed">  
+    <p id="errorMsg" style="color: red; font-size: 0.8em;"></p>
+
+    <script>
+        const inputField = document.getElementById("upperInput");
+        const errorDisplay = document.getElementById("errorMsg");
+        inputField.addEventListener("input", (event) => {
+            const start = inputField.selectionStart; 
+            const originalValue = inputField.value;
+            const validatedValue = originalValue.replace(/[^A-Z]/g, "");
+ if (originalValue !== validatedValue) {
+                errorDisplay.textContent = "Lowercase and special characters are not allowed!";
+                inputField.value = validatedValue;
+                inputField.setSelectionRange(start - 1, start - 1);
+            } else {
+                errorDisplay.textContent = "";
+            }
+        });
+    </script><hr>
+    <h3>Task-27</h3>
+    <form id="myForm">
+        <label>Name: <input type="text" disabled value="John Doe"></label><br><br>
+        <label>Email: <input type="email" disabled value="john@example.com"></label><br><br>
+        <label><input type="checkbox" disabled> Subscribe to newsletter</label><br><br>
+        <button type="submit" disabled>Submit Form</button>
+    </form>
+    <hr>
+    <button id="enableAllBtn">Enable All Fields</button>
+ <script>
+        const enableBtn = document.getElementById('enableAllBtn');
+        enableBtn.addEventListener('click', () => {
+            const disabledInputs = document.querySelectorAll('input:disabled, button:disabled');
+            disabledInputs.forEach(input => {
+                input.disabled = false;
+            });
+            enableBtn.textContent = "All Fields Enabled";
+            enableBtn.disabled = true;
+        });
+    </script><hr>
+    <h3>Task-28</h3>
+    <p>This is the first paragraph.</p>
+    <p>This is the second paragraph.</p>
+    <p>This is the third paragraph.</p>
+
+    <button onclick="styleAllParagraphs()">Style All Paragraphs</button>
+     <script>
+        function styleAllParagraphs() {
+            const paragraphs = document.querySelectorAll("p");
+            paragraphs.forEach(p => {
+                p.style.color = "white";
+                p.style.backgroundColor = "darkblue";
+                p.style.fontSize = "20px";
+                p.style.padding = "10px";
+                p.style.borderRadius = "5px";
+                p.style.fontFamily = "Arial, sans-serif";
+            });
+        }
+    </script><hr>
+    <h3>Task-29</h3>
+    <label for="carSelect">Choose a car:</label>
+    <select id="carSelect">
+        <option value="volvo">Volvo</option>
+        <option value="saab">Saab</option>
+        <option value="mercedes">Mercedes</option>
+        <option value="audi">Audi</option>
+    </select>
+    <br><br>    
+    <button id="disableBtn">Disable Dropdown</button>
+     <script>
+        const dropdown = document.getElementById("carSelect");
+        const btn = document.getElementById("disableBtn");
+        btn.addEventListener("click", () => {
+            dropdown.disabled = true;
+            btn.textContent = "Dropdown Disabled";
+            btn.style.opacity = "0.6";
+        });
+    </script><hr>
+    <h3>Task-30</h3>
+     <label for="numberInput">Enter a positive number:</label><br>
+    <input type="number" id="numberInput" placeholder="0">
+    <p id="errorBox" style="color: red; font-weight: bold; min-height: 1.2em;"></p>
+    <script>
+        const inputField = document.getElementById("numberInput");
+        const errorDisplay = document.getElementById("errorBox");
+        inputField.addEventListener("input", () => {
+            const val = parseFloat(inputField.value);
+ if (val < 0) {
+                errorDisplay.textContent = "Error: Negative numbers are not allowed!";
+                inputField.style.outline = "2px solid red";
+            } else {
+                errorDisplay.textContent = "";
+                inputField.style.outline = "";
+            }
+        });
+    </script><hr>
+    <h3>Task-31</h3>
+     <h1>Theme Color: <span id="colorName">Default</span></h1>    
+    <button onclick="saveTheme('lightblue')">Light Blue</button>
+    <button onclick="saveTheme('lightgreen')">Light Green</button>
+    <button onclick="saveTheme('peachpuff')">Peach</button>
+    <button onclick="clearTheme()">Reset</button>
+    <script>
+            window.onload = () => {
+            const savedColor = localStorage.getItem('themeColor');
+            if (savedColor) {
+                applyTheme(savedColor);
+            }
+        };
+              function saveTheme(color) {
+            localStorage.setItem('themeColor', color);
+            applyTheme(color);
+        }
+        function applyTheme(color) {
+            document.body.style.backgroundColor = color;
+            document.getElementById('colorName').textContent = color;
+        }
+        function clearTheme() {
+            localStorage.removeItem('themeColor');
+            document.body.style.backgroundColor = '';
+            document.getElementById('colorName').textContent = 'Default';
+        }
+    </script><hr>
+    <h3>Task-32</h3>
+    <div id="myBo">Original Box</div>
+    <br>
+    <button onclick="changeMultipleStyles()">Transform Box</button>
+    <script>
+        function changeMultipleStyles() {
+            const box = document.getElementById("myBo");
+            box.classList.toggle("transformed");
+            if (box.classList.contains("transformed")) {
+                box.textContent = "Styles Applied!";
+            } else {
+                box.textContent = "Original Bo";
+            }
+        } </script><hr>
+        <h3>Task-33</h3>
+        <h1>Scroll down to see the message</h1>
+    <div class="spacer">
+        <p>Keep scrolling... this content is long to ensure the page is scrollable.</p>
+    </div>
+    <div id="footer-message">
+        🎉 You've reached the bottom of the page! (January 2026)
+    </div>
+    <div id="bottom-marker"></div>
+ <script>
+        const message = document.getElementById('footer-message');
+        const marker = document.getElementById('bottom-marker');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    message.style.opacity = "1";
+                    console.log("User reached the bottom.");
+                } else {
+                    message.style.opacity = "0";
+                }
+            });
+        }, { threshold: 1.0 });
+        observer.observe(marker);
+    </script><hr>
+    <h3>Task-34</h3>
+ <h2>User Registration</h2>
+    <form id="userForm">
+        <input type="text" name="Username" placeholder="Enter Username" required><br><br>
+        <input type="email" name="Email" placeholder="Enter Email" required><br><br>
+        <button type="submit">Submit Data</button>
+    </form>
+    <div id="displayArea">
+        <h3>Submitted Values:</h3>
+        <div id="valuesList"></div>
+    </div>
+     <script>
+        const form = document.getElementById('userForm');
+        const displayArea = document.getElementById('displayArea');
+        const valuesList = document.getElementById('valuesList');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const formData = new FormData(form);
+            let output = "";
+           formData.forEach((value, key) => {
+                output += `<p><strong>${key}:</strong> ${value}</p>`;
+            });
+            valuesList.innerHTML = output;
+            displayArea.style.display = "block";
+            form.reset();
+        });
+    </script><hr>
+    <h3>Task-35</h3>
+     <button id="toggleBtn">Click to Start</button>
+    <script>
+        const btn = document.getElementById('toggleBtn');
+        btn.addEventListener('click', () => {
+            if (btn.textContent === "Click to Start") {
+                btn.textContent = "Task Completed!";
+                btn.style.backgroundColor = "#d1fae5"; 
+            } else {
+                btn.textContent = "Click to Start";
+                btn.style.backgroundColor = ""; 
+            }
+        });
+    </script><hr>
+    <h3>Task-36</h3>
+     <div class="container">
+        <label for="message">Your Message:</label>
+        <textarea id="message" maxlength="100" rows="4" placeholder="Type something..."></textarea>
+        <div class="counter-text">
+            Characters remaining: <span id="count">100</span>
+        </div>
+    </div>
+<script>
+        const textarea = document.getElementById('message');
+        const countDisplay = document.getElementById('count');
+        const maxChars = textarea.maxLength;
+        textarea.addEventListener('input', () => {
+            const remaining = maxChars - textarea.value.length;
+                     countDisplay.textContent = remaining;
+            if (remaining <= 10) {
+                countDisplay.classList.add('warning');
+            } else {
+                countDisplay.classList.remove('warning');
+            }
+        });
+    </script><hr>
+<h3>Task-37</h3>
+<button id="addBtn">Add New Item</button>
+    
+    <ul id="itemList">
+        <li>Original Item 1</li>
+    </ul>
+
+    <script>
+        const btn = document.getElementById('addBtn');
+        const list = document.getElementById('itemList');
+        let count = 2; 
+        btn.addEventListener('click', () => {
+            const newItem = document.createElement('li');
+            newItem.textContent = `New Item ${count++} (Added Jan 2026)`;
+            list.appendChild(newItem);
+        });
+    </script> <hr>
+    <h3>Task-38</h3>
+<h1>Welcome to the Site</h1>
+    <p>Try turning off your Wi-Fi to see the offline message.</p>
+    <div id="status-bar"></div>
+    <script>
+        const statusBar = document.getElementById('status-bar');
+        function updateConnectionStatus() {
+            if (navigator.onLine) {
+                statusBar.textContent = "Back Online!";
+                statusBar.className = "online";
+                 setTimeout(() => {
+                    statusBar.style.display = "none";
+                }, 3000);
+            } else {
+                statusBar.textContent = "You are currently offline. Check your connection.";
+                statusBar.className = "offline";
+            }
+        }
+        window.addEventListener('online', updateConnectionStatus);
+        window.addEventListener('offline', updateConnectionStatus);
+        if (!navigator.onLine) {
+            updateConnectionStatus();
+        }
+    </script><hr>
+    <h3>Task-39</h3>
+    <ul id="myList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+    </ul>
+    <button id="removeBtn">Remove Last Item</button>
+    <script>
+        const btn = document.getElementById('removeBtn');
+        const list = document.getElementById('myList');
+        btn.addEventListener('click', () => {
+            const lastItem = list.lastElementChild;
+            if (lastItem) {
+                lastItem.remove();
+            } else {
+                alert("The list is already empty!");
+            }
+        });
+    </script><hr>
+    <h3>Task-40</h3>
+     <div class="grid-container">
+        <header class="header">Header</header>
+        <aside class="sidebar">Sidebar</aside>
+        <main class="main">Main Content</main>
+        <footer class="footer">Footer</footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const mainContent = document.querySelector('.main');    
+    mainContent.addEventListener('click', () => {
+        mainContent.style.backgroundColor = '#3498db';
+        mainContent.textContent = "Clicked!";
+    });    
+    console.log("Grid Layout Loaded - January 2026");
+});
+    </script><hr>
+    <h3>Task-41</h3>
+     <div id="target-div">Content Box</div>
+    
+    <button id="change-btn">Change Border Style</button>
+
+    <script>
+        const btn = document.getElementById('change-btn');
+        const box = document.getElementById('target-div');
+        const styles = ['dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset', 'solid'];
+        let currentIndex = 0;
+         btn.addEventListener('click', () => {
+            box.style.borderStyle = styles[currentIndex];
+            box.style.borderColor = "#3498db";
+            box.style.borderWidth = "5px";    
+            currentIndex = (currentIndex + 1) % styles.length;
+            console.log(`Current Border Style: ${box.style.borderStyle}`);
+        });
+    </script><hr>
+    <h3>Task-42</h3>
+    <div class="container">
+        <label for="textInput">Paste content here:</label>
+        <input type="text" id="textInput" placeholder="Try Ctrl+V or right-click paste">
+        <div id="status-msg"></div>
+    </div>
+
+    <script>
+        const inputField = document.getElementById('textInput');
+        const statusMsg = document.getElementById('status-msg');
+        inputField.addEventListener('paste', (event) => {
+            const pastedData = (event.clipboardData || window.clipboardData).getData('text');
+            statusMsg.textContent = `You pasted: "${pastedData}"`;
+            statusMsg.style.display = 'block';
+            setTimeout(() => {
+                statusMsg.style.display = 'none';
+            }, 4000);
+        });
+    </script><hr>
+    <h3>Task-43</h3>
+     <div class="form-card">
+        <form id="userForm">
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter name">
+            </div>
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.com">
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn-submit">Submit</button>
+                <button type="reset" class="btn-reset">Reset (HTML)</button>
+                <button type="button" id="customResetBtn" class="btn-reset">Reset (JS)</button>
+            </div>
+        </form>
+        </div>
+
+    <script>
+        const form = document.getElementById('userForm');
+        const customResetBtn = document.getElementById('customResetBtn');
+        customResetBtn.addEventListener('click', () => {
+            if(confirm("Are you sure you want to clear all fields?")) {
+                form.reset(); 
+                console.log("Form reset at: " + new Date().toLocaleString());
+            }
+        });
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Form submitted!");
+        });
+    </script><hr>
+    <h3>Task-44</h3>
+    <div class="container">
+    <h2>Sentence Case Tool</h2>
+    <textarea id="inputText" placeholder="type your sentences here. try using lowercase."></textarea>
+    <button onclick="convertToSentenceCase()">Convert Now</button>
+</div>
+<script>
+    function convertToSentenceCase() {
+        const textArea = document.getElementById('inputText');
+        let text = textArea.value;
+        text = text.toLowerCase();
+        const sentenceCaseText = text.replace(/(^\s*\w|[\.\!\?]\s+\w)/g, (match) => {
+            return match.toUpperCase();
+        });
+
+        textArea.value = sentenceCaseText;
+    }
+</script><hr>
+<h3>Task-45</h3>
+<button id="action-btn">Click to Submit</button>
+
+    <script>
+        const btn = document.getElementById('action-btn');
+
+        btn.addEventListener('click', () => {
+                       btn.disabled = true;
+            btn.textContent = "Processing...";
+           console.log("Button disabled at: " + new Date().toLocaleTimeString());
+        });
+    </script><hr>
+    <h3>Task-46</h3>
+    <div class="container">
+    <h3>Character Summary</h3>
+    <input type="text" class="count-input" placeholder="First Input">
+    <input type="text" class="count-input" placeholder="Second Input">
+    <textarea class="count-input" placeholder="Third Input (Textarea)"></textarea>
+    
+    <div class="counter-box">
+        Total Characters: <span id="total-count">0</span>
+    </div>
+</div>
+<script>
+    const inputs = document.querySelectorAll('.count-input');
+    const display = document.getElementById('total-count');
+    const updateTotal = () => {
+        let total = 0;
+        inputs.forEach(input => {
+            total += input.value.length; 
+        });
+        display.textContent = total;
+    };
+    inputs.forEach(input => {
+        input.addEventListener('input', updateTotal);
+    });
+</script><hr>
+<h3>Task-47</h3>
+ <button id="hide-btn">Hide All Images</button>
+
+    <div>
+        <img src="flow2.jpg" alt="Sample 1">
+        <img src="r-1.jpg" alt="Sample 2">
+        <img src="flow4.jpg" alt="Sample 3">
+    </div>
+
+    <script>
+        const btn = document.getElementById('hide-btn');
+
+        btn.addEventListener('click', () => {
+                       const allImages = document.querySelectorAll('img');
+            allImages.forEach(img => {
+                img.style.display = 'none';
+            });
+            btn.textContent = "Images Hidden";
+            btn.disabled = true;
+        });
+    </script><hr>
+    <h3>Task-48</h3>
+     <div id="message-box">Welcome back! Window is now focused.</div>
+
+    <script>
+        const messageBox = document.getElementById('message-box');
+        window.addEventListener('focus', () => {
+            messageBox.style.display = 'block';
+           setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+            
+            console.log("Window gained focus at: " + new Date().toLocaleTimeString());
+        });
+             window.addEventListener('blur', () => {
+            console.log("Window lost focus.");
+        });
+    </script><hr>
+    <h3>Task-49</h3>
+    <section class="content-container">
+        <div class="card">
+            <h2>Strategy</h2>
+            <p>Develop comprehensive plans to achieve your 2026 business goals efficiently.</p>
+            <button class="btn-action">Learn More</button>
+        </div>
+
+        <div class="card">
+            <h2>Design</h2>
+            <p>Create stunning user interfaces that prioritize accessibility and modern aesthetics.</p>
+            <button class="btn-action">Learn More</button>
+        </div>
+
+        <div class="card">
+            <h2>Development</h2>
+            <p>Build scalable applications using the latest web standards and clean code practices.</p>
+            <button class="btn-action">Learn More</button>
+        </div>
+    </section>
+    <script>
+         const buttons = document.querySelectorAll('.btn-action');
+        buttons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const title = e.target.parentElement.querySelector('h2').innerText;
+                alert(`Redirecting to ${title} details...`);
+                console.log(`Action recorded at: ${new Date().toLocaleString()}`);
+            });
+        });
+    </script><hr>
+    <h3>Task-50</h3>
+      <h2>Title Changer</h2>
+    <p>Type below to see the browser tab change in real-time:</p>    
+    <input type="text" id="titleInput" placeholder="Enter new tab title...">
+    <script>
+        const titleInput = document.getElementById('titleInput');
+        titleInput.addEventListener('input', (e) => {
+            const newTitle = e.target.value;
+                 if (newTitle.trim() === "") {
+                document.title = "Default Page Title";
+            } else {
+                document.title = newTitle;
+            }
+        });
+        window.addEventListener('blur', () => {
+            document.title = "Don't forget us! 🏃‍♂️";
+        });
+
+        window.addEventListener('focus', () => {
+            document.title = titleInput.value || "Back in Action!";
+        });
+    </script>
+</body>
+</html>
